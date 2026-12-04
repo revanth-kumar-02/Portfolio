@@ -2,481 +2,354 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Revanth Kumar | AI-Powered Product Developer</title>
-    <meta name="description"
-        content="Portfolio of Revanth Kumar, a first-year CS student building AI-powered applications, developer tools, and scalable web systems.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Using Inter for general readability and Fira Code for terminal aesthetic -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revanth Kumar | AI-Powered Product Developer</title>
+  <meta name="description"
+    content="Portfolio of Revanth Kumar — CS student & AI-powered product developer building developer tools, LLM workflows, and scalable web systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-    <div class="grid-background"></div>
-
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="#" class="logo">Revanth Kumar<span class="cursor-blink">_</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">~/about</a></li>
-                <li><a href="#projects">~/projects</a></li>
-                <li><a href="#stack">~/stack</a></li>
-                <li><a href="#certs">~/certs</a></li>
-                <li><a href="#journey">~/journey</a></li>
-                <li><a href="#contact">~/contact</a></li>
-            </ul>
-        </div>
+<body class="scrapbook">
+  <header class="clipboard-wrap">
+    <nav aria-label="Main navigation" class="clipboard">
+      <a href="#home" class="brand">~/revanth</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#certs">Certs</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section id="hero" class="hero section-padding">
-            <div class="terminal-window reveal">
-                <div class="terminal-header">
-                    <div class="terminal-buttons">
-                        <span class="btn close"></span>
-                        <span class="btn min"></span>
-                        <span class="btn max"></span>
-                    </div>
-                    <div class="terminal-title">revanth@dev: ~</div>
-                </div>
-                <div class="terminal-body">
-                    <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> ./whoami</p>
-                    <h1 class="hero-name">Revanth Kumar</h1>
-                    <h2 class="hero-role">AI-Powered Product Developer</h2>
-                    <p class="hero-description">Building AI-powered applications, developer tools, and scalable web
-                        systems.</p>
+  <main class="journal">
+    <!-- HERO -->
+    <section class="journal-hero" id="home" aria-labelledby="intro-heading">
+      <div class="sheet intro">
+        <div class="section-bar">
+          <span>FIELD_NOTE // 01</span>
+          <span class="tag-pill olive">OPEN TO COLLAB</span>
+        </div>
+        <h1 id="intro-heading">Revanth Kumar</h1>
+        <p class="role">AI-Powered Product Developer</p>
+        <p>
+          Second-year CS student building AI-native applications, developer tools,
+          and scalable web systems—shipping fast from idea to production.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-scrap">View Projects →</a>
+          <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer"
+            class="btn-scrap secondary">GitHub ↗</a>
+        </div>
+      </div>
 
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn-primary">[ View Projects ]</a>
-                        <a href="https://github.com/revanth-kumar-02" target="_blank" class="btn-secondary">[ GitHub
-                            ]</a>
-                    </div>
-                </div>
+      <aside class="polaroid" aria-label="Developer status card">
+        <div class="polaroid-screen">
+          <div>$ whoami</div>
+          <div>&gt; revanth_kumar</div>
+          <br>
+          <div>$ cat focus.txt</div>
+          <div>&gt; AI Tooling &amp; LLM Workflows</div>
+          <div>&gt; Full-Stack Web Systems</div>
+          <div>&gt; Rapid MVP Execution</div>
+        </div>
+        <div class="polaroid-caption">
+          <span>revanth@dev</span>
+          <span class="tag-pill pink">2026</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="notebook sheet">
+      <div class="section-bar">
+        <span>01 // About Me</span>
+        <span class="tag-pill">cat about.txt</span>
+      </div>
+      <p>
+        I am a second-year Computer Science student with a strong focus on AI-assisted
+        development workflows and product engineering.
+      </p>
+      <p>
+        My mindset is rooted in building useful systems, learning scalable architecture,
+        and shipping projects rapidly. When I'm not studying, I'm building tools that
+        improve developer productivity or architecting collaborative platforms.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-bar">
+        <span>02 // Selected Projects</span>
+        <span class="tag-pill blue">6 Shipped</span>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI &amp; LLM</button>
+        <button type="button" class="filter-btn" data-filter="web">Web Systems</button>
+        <button type="button" class="filter-btn" data-filter="devtools">DevTools</button>
+      </div>
+
+      <div class="cards-grid" id="projects-grid">
+        <article class="project-card" data-category="ai web">
+          <div>
+            <h3>relearn.ai</h3>
+            <p>AI-powered learning ecosystem that generates personalized study plans, AI-assisted lessons, and structured learning workflows.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>TypeScript</span><span>React</span><span>LLM APIs</span>
             </div>
-        </section>
+            <p style="margin: 12px 0 0;">
+              <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer" class="project-link">Source Code →</a>
+            </p>
+          </div>
+        </article>
 
-        <!-- ABOUT SECTION -->
-        <section id="about" class="section-padding">
-            <div class="section-header reveal">
-                <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> cat about.txt</p>
+        <article class="project-card" data-category="web">
+          <div>
+            <h3>Gradely</h3>
+            <p>Room-based evaluation platform for collaborative assessments, peer reviews, and multi-role workflows with real-time systems.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>JavaScript</span><span>Real-time</span><span>Dashboards</span>
             </div>
-            <div class="about-content reveal">
-                <p>I am a second-year CS student with a strong focus on AI-assisted development workflows and product
-                    engineering.</p>
-                <p>My mindset is rooted in building useful systems, learning scalable architecture, and shipping
-                    projects rapidly. I am deeply interested in AI tooling and the mechanics of modern web applications.
-                </p>
-                <p>When I'm not studying, I'm building tools that improve developer productivity or architecting
-                    scalable platforms.</p>
+            <p style="margin: 12px 0 0;">
+              <a href="https://github.com/revanth-kumar-02/Gradely" target="_blank" rel="noopener noreferrer" class="project-link">Source Code →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai devtools">
+          <div>
+            <h3>Codelens.ai</h3>
+            <p>AI-powered developer tool that analyzes code, explains logic, assists with debugging, and improves developer productivity.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>TypeScript</span><span>AI Tooling</span><span>Dev Systems</span>
             </div>
-        </section>
+            <p style="margin: 12px 0 0;">
+              <a href="https://github.com/Tejini-MK/Codelens" target="_blank" rel="noopener noreferrer" class="project-link">Source Code →</a>
+            </p>
+          </div>
+        </article>
 
-        <!-- PROJECTS SECTION -->
-        <section id="projects" class="section-padding">
-            <div class="section-header reveal">
-                <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> ls -la ./projects</p>
+        <article class="project-card" data-category="web">
+          <div>
+            <h3>ResolveHub</h3>
+            <p>Hackathon-built issue resolution platform created during Vibe-Code-T26, focused on complaint management and rapid MVP execution.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>Hackathon MVP</span><span>Workflows</span><span>Full-Stack</span>
             </div>
+          </div>
+        </article>
 
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card reveal">
-                    <div class="card-top">
-                        <h3 class="project-title">relearn.ai</h3>
-                        <p class="project-desc">AI-powered learning ecosystem that generates personalized study plans,
-                            AI-assisted lessons, and structured learning workflows.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>TypeScript</span>
-                            <span>React</span>
-                            <span>LLM APIs</span>
-                        </div>
-                        <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank"
-                            class="project-link">Source Code -></a>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card reveal" style="transition-delay: 100ms;">
-                    <div class="card-top">
-                        <h3 class="project-title">Gradely</h3>
-                        <p class="project-desc">Room-based evaluation platform for collaborative assessments, peer
-                            reviews, and multi-role workflows with real-time systems.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>JavaScript</span>
-                            <span>Real-time Systems</span>
-                            <span>Dashboard Architecture</span>
-                        </div>
-                        <a href="https://github.com/revanth-kumar-02/Gradely" target="_blank"
-                            class="project-link">Source Code -></a>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card reveal" style="transition-delay: 200ms;">
-                    <div class="card-top">
-                        <h3 class="project-title">Codelens.ai</h3>
-                        <p class="project-desc">AI-powered developer tool that analyzes code, explains logic, assists
-                            with debugging, and improves developer productivity.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>TypeScript</span>
-                            <span>AI Tooling</span>
-                            <span>Developer Systems</span>
-                        </div>
-                        <a href="https://github.com/Tejini-MK/Codelens" target="_blank" class="project-link">Source Code
-                            -></a>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card reveal" style="transition-delay: 300ms;">
-                    <div class="card-top">
-                        <h3 class="project-title">ResolveHub</h3>
-                        <p class="project-desc">Hackathon-built issue resolution platform created during Vibe-Code-T26.
-                            Focused on complaint management, workflow tracking, and rapid MVP execution under time
-                            constraints.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>TypeScript</span>
-                            <span>React</span>
-                            <span>Workflow Systems</span>
-                        </div>
-                        <a href="https://github.com/revanth-kumar-02/ResolveHub---Vibe-CodeT26" target="_blank"
-                            class="project-link">Source Code -></a>
-                    </div>
-                </div>
-
-                <!-- Project 5 -->
-                <div class="project-card reveal" style="transition-delay: 400ms;">
-                    <div class="card-top">
-                        <h3 class="project-title">LearnStation <span class="project-status">Live Demo coming soon</span>
-                        </h3>
-                        <p class="project-desc">A comprehensive learning management station designed to organize
-                            academic resources, track study schedules, and facilitate peer-to-peer collaboration.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>React</span>
-                            <span>Tailwind CSS</span>
-                            <span>Resource Hub</span>
-                        </div>
-                        <a href="https://github.com/revanth-kumar-02/Learn-Station" target="_blank"
-                            class="project-link">Source Code -></a>
-                    </div>
-                </div>
-
-                <!-- Project 6 -->
-                <div class="project-card reveal" style="transition-delay: 500ms;">
-                    <div class="card-top">
-                        <h3 class="project-title">GitHub Companion</h3>
-                        <p class="project-desc">Developer-focused CLI that simplifies everyday GitHub tasks, automates repetitive workflows, and improves repository management from the terminal.</p>
-                    </div>
-                    <div class="card-bottom">
-                        <div class="tech-tags">
-                            <span>Python</span>
-                            <span>GitHub API</span>
-                            <span>Command Line</span>
-                            <span>Developer Tools</span>
-                        </div>
-                        <a href="https://github.com/revanth-kumar-02/Github-Companion" target="_blank"
-                            class="project-link">Source Code -></a>
-                    </div>
-                </div>
+        <article class="project-card" data-category="web ai">
+          <div>
+            <h3>LearnStation <span class="tag-pill">Soon</span></h3>
+            <p>Interactive learning hub designed for structured technical mastery and guided project-based workflows.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>Web App</span><span>EdTech</span>
             </div>
-        </section>
+          </div>
+        </article>
 
-        <!-- TECH STACK SECTION -->
-        <section id="stack" class="section-padding">
-            <div class="section-header reveal">
-                <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> neofetch --stack</p>
+        <article class="project-card" data-category="devtools ai">
+          <div>
+            <h3>GitHub Companion</h3>
+            <p>Developer productivity companion for streamlining repository workflows, code insights, and daily GitHub tasks.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>DevTools</span><span>GitHub API</span>
             </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            <div class="stack-marquee-wrapper reveal">
-                <div class="stack-marquee-content">
-                    <!-- Set 1 -->
-                    <div class="stack-item">HTML</div>
-                    <div class="stack-item">CSS</div>
-                    <div class="stack-item">JavaScript</div>
-                    <div class="stack-item">TypeScript</div>
-                    <div class="stack-item">React</div>
-                    <div class="stack-item">Tailwind CSS</div>
-                    <div class="stack-item">Supabase</div>
-                    <div class="stack-item">Netlify</div>
-                    <div class="stack-item">LLM APIs</div>
-                    <div class="stack-item">Google IDX</div>
-                    <!-- Set 2 for seamless loop -->
-                    <div class="stack-item" aria-hidden="true">HTML</div>
-                    <div class="stack-item" aria-hidden="true">CSS</div>
-                    <div class="stack-item" aria-hidden="true">JavaScript</div>
-                    <div class="stack-item" aria-hidden="true">TypeScript</div>
-                    <div class="stack-item" aria-hidden="true">React</div>
-                    <div class="stack-item" aria-hidden="true">Tailwind CSS</div>
-                    <div class="stack-item" aria-hidden="true">Supabase</div>
-                    <div class="stack-item" aria-hidden="true">Netlify</div>
-                    <div class="stack-item" aria-hidden="true">LLM APIs</div>
-                    <div class="stack-item" aria-hidden="true">Google IDX</div>
-                </div>
+    <!-- STACK -->
+    <section id="stack" class="notebook sheet">
+      <div class="section-bar">
+        <span>03 // Tech Stack</span>
+        <span class="tag-pill olive">Tools &amp; Runtime</span>
+      </div>
+      <div class="cards-grid">
+        <div class="stack-card">
+          <h3>Languages</h3>
+          <div class="tech-tags">
+            <span>TypeScript</span><span>JavaScript</span><span>Python</span><span>HTML5</span><span>CSS3</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3>Frameworks &amp; UI</h3>
+          <div class="tech-tags">
+            <span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <h3>AI &amp; Tooling</h3>
+          <div class="tech-tags">
+            <span>LLM APIs</span><span>MCP</span><span>Claude Code</span><span>Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section id="certs">
+      <div class="section-bar">
+        <span>04 // Certifications</span>
+        <span class="tag-pill pink">Verified</span>
+      </div>
+      <div class="cards-grid">
+        <div class="cert-card">
+          <h3>Claude Code in Action</h3>
+          <p>Agentic coding workflows, tool use, and AI-assisted software engineering.</p>
+        </div>
+        <div class="cert-card">
+          <h3>Introduction to Model Context Protocol</h3>
+          <p>Building and connecting MCP servers, tools, and structured context for AI agents.</p>
+        </div>
+        <div class="cert-card">
+          <h3>Front-end for Beginners</h3>
+          <p>Foundational semantic HTML, responsive CSS layouts, and interactive JavaScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="notebook sheet">
+      <div class="section-bar">
+        <span>05 // Journey</span>
+        <span class="tag-pill">Timeline</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">2026</span>
+          <p><strong>Vibe-Code-T26 Hackathon &amp; AI Tooling:</strong> Built ResolveHub under time constraints and expanded into MCP &amp; AI-native developer tools.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2025</span>
+          <p><strong>Product Engineering &amp; Open Source:</strong> Shipped relearn.ai, Gradely, and Codelens.ai while deepening full-stack TypeScript &amp; React skills.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCRAPBOOK CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="contact-heading-row">
+      <h2>Write to me</h2>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-sidebar">
+        <div>
+          <div class="contact-connect-title">
+            <span style="font-size: 1.1rem; padding-top: 6px;">&gt;_</span>
+            <span>Let's<br>Connect</span>
+          </div>
+          <p style="color: var(--ink); font-size: 0.92rem; line-height: 1.6; margin: 0;">
+            Have a project idea or want to collaborate on AI-powered developer tools? Drop a note and I'll get back to you!
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="color: var(--ink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
+            Find me online
+          </div>
+          <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            <span class="contact-social-icon">GH</span>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-pane">
+        <form class="terminal-form" id="contact-form">
+          <div class="form-row-2">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name">
             </div>
-        </section>
-
-        <!-- CERTIFICATIONS SECTION -->
-        <section id="certs" class="section-padding">
-            <div class="section-header reveal">
-                <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> ls -la ./certs</p>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
             </div>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Your note…"></textarea>
+          </div>
+          <button type="submit" class="terminal-submit">Send Message ✈</button>
+          <p id="form-status" style="margin: 0; font-size: 0.85rem; color: var(--link); font-weight: 700;" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
 
-            <div class="certs-grid">
-                <!-- Cert 1 -->
-                <div class="cert-card reveal">
-                    <div class="cert-img-container">
-                        <a href="certificates/claude-action.png" target="_blank">
-                            <img src="certificates/claude-action.png" alt="Claude Code in Action Certificate" class="cert-img" />
-                        </a>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-header">
-                            <span class="cert-badge">Verified</span>
-                            <span class="cert-date">April 6, 2026</span>
-                        </div>
-                        <h3 class="cert-title">Claude Code in Action</h3>
-                        <p class="cert-issuer">Issued by Anthropic</p>
-                        <div class="tech-tags">
-                            <span>Claude AI</span>
-                            <span>CLI Automation</span>
-                            <span>AI Workflows</span>
-                        </div>
-                        <div class="cert-actions">
-                            <a href="https://verify.skilljar.com/c/bofuc3enb5wt" target="_blank" class="cert-link">Verify Credential -></a>
-                        </div>
-                    </div>
-                </div>
+  <!-- DARK TERMINAL FOOTER -->
+  <section class="terminal-zone">
+    <div class="terminal-inner">
 
-                <!-- Cert 2 -->
-                <div class="cert-card reveal" style="transition-delay: 100ms;">
-                    <div class="cert-img-container">
-                        <a href="certificates/mcp.png" target="_blank">
-                            <img src="certificates/mcp.png" alt="Introduction to Model Context Protocol Certificate" class="cert-img" />
-                        </a>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-header">
-                            <span class="cert-badge">Verified</span>
-                            <span class="cert-date">2026</span>
-                        </div>
-                        <h3 class="cert-title">Introduction to Model Context Protocol</h3>
-                        <p class="cert-issuer">Issued by Anthropic</p>
-                        <div class="tech-tags">
-                            <span>MCP</span>
-                            <span>AI Systems</span>
-                            <span>Context Protocol</span>
-                        </div>
-                        <div class="cert-actions">
-                            <a href="certificates/mcp.png" target="_blank" class="cert-link">View Certificate -></a>
-                        </div>
-                    </div>
-                </div>
+      <footer class="terminal-footer">
+        <div>
+          <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 10px;">
+            <span style="color: var(--term-blue);">~/</span>revanth
+          </div>
+          <p style="margin: 0; line-height: 1.6; color: #666;">
+            CS Student &amp; AI-Powered Product Developer. Building developer tools, LLM workflows, and scalable web systems.
+          </p>
+        </div>
 
-                <!-- Cert 3 -->
-                <div class="cert-card reveal" style="transition-delay: 200ms;">
-                    <div class="cert-img-container">
-                        <a href="certificates/frontend.png" target="_blank">
-                            <img src="certificates/frontend.png" alt="Front-end for Beginners Certificate" class="cert-img" />
-                        </a>
-                    </div>
-                    <div class="cert-body">
-                        <div class="cert-header">
-                            <span class="cert-badge">Verified</span>
-                            <span class="cert-date">Aug 9, 2025</span>
-                        </div>
-                        <h3 class="cert-title">Front-end for Beginners</h3>
-                        <p class="cert-issuer">Issued by Sololearn (w/ Google Angular Team)</p>
-                        <div class="tech-tags">
-                            <span>Frontend</span>
-                            <span>Angular</span>
-                            <span>HTML/CSS</span>
-                        </div>
-                        <div class="cert-actions">
-                            <a href="certificates/frontend.png" target="_blank" class="cert-link">View Certificate -></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div>
+          <h3>Connect</h3>
+          <div class="terminal-footer-links">
+            <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+            <a href="#contact">→ Contact Form</a>
+          </div>
+        </div>
 
-        <!-- JOURNEY SECTION -->
-        <section id="journey" class="section-padding">
-            <div class="section-header reveal">
-                <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> git log --oneline</p>
-            </div>
+        <div>
+          <h3>Sitemap</h3>
+          <div class="terminal-footer-links">
+            <a href="#home">→ Home</a>
+            <a href="#projects">→ Projects</a>
+            <a href="#stack">→ Stack</a>
+            <a href="#journey">→ Journey</a>
+          </div>
+        </div>
+      </footer>
 
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-node timeline-node-origin"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">q3r4s5t</div>
-                        <p>Started my first year journey in computer science</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">n8f2c1a</div>
-                        <p>Built my first modern frontend applications and UI systems</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">m0n1o2p</div>
-                        <p>Entered AI-assisted development and rapid prototyping workflows</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">k4d7e9b</div>
-                        <p>Attended Google DevFest 2025 at Salem and explored modern developer ecosystems</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">h2c5f8a</div>
-                        <p>Participated in Vibe-Code-T26 hackathon at KSRCET</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">d8e2a4f</div>
-                        <p>Built AI-powered educational platforms and developer tooling</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">a1b2c3d</div>
-                        <p>Exploring scalable systems, AI engineering, and product architecture</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">c4a5p9a</div>
-                        <p>Contributed to my colleague's project, <a href="https://careertrack-ai.netlify.app/"
-                                target="_blank" class="timeline-link">CareerTrack-Ai</a> — an AI-powered career growth
-                            and resume optimization platform</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">p3a2l8i</div>
-                        <p>Contributed to my colleague's project, <a href="https://palette-ai.netlify.app/"
-                                target="_blank" class="timeline-link">PaletteAi</a> — an AI-assisted design tool and
-                            color palette generator</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">c9o8d7l</div>
-                        <p>Contributed to my colleague's project, <a href="https://codelens-ai2.netlify.app/"
-                                target="_blank" class="timeline-link">Codelens-ai</a> — a developer tool for analyzing
-                            codebases and explaining logic</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">y2s4j7r</div>
-                        <p>Starting my second year journey in computer science</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">a7f2c1e</div>
-                        <p>Started building <a href="https://github.com/revanth-kumar-02/Github-Companion" target="_blank" class="timeline-link">GitHub Companion</a> — a developer-focused CLI for repository management, GitHub automation, and productivity.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">e8f4a1c</div>
-                        <p>Participated in the Coimbatore Innovation Hackathon 2026 (CIH'26) at Rathinam Techzone Campus and built <u><strong>CivicShield</strong></u>, an AI-powered Public Infrastructure Risk Intelligence platform.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-node timeline-node-current">
-                        <svg class="location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-hash">s8i6h26</div>
-                        <p>Starting my SIH'26 Journey</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="terminal-footer-bottom">
+        <span>© 2026 <strong style="color: #888;">Revanth Kumar</strong>.</span>
+        <span style="color: #444; letter-spacing: 0.08em;">[Process completed] exit 0</span>
+      </div>
+    </div>
+  </section>
 
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="section-padding">
-            <div class="terminal-window reveal">
-                <div class="terminal-header">
-                    <div class="terminal-buttons">
-                        <span class="btn close"></span>
-                        <span class="btn min"></span>
-                        <span class="btn max"></span>
-                    </div>
-                    <div class="terminal-title">contact.sh</div>
-                </div>
-                <div class="terminal-body contact-body">
-                    <p class="cmd-line"><span class="prompt">revanth@dev:~$</span> ./contact.sh</p>
-                    <h2 class="contact-heading">"Have a project idea? Let's build it."</h2>
+  <nav aria-label="Mobile navigation" class="mobile-bottom-nav">
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-                    <ul class="contact-links">
-                        <li>
-                            <span class="contact-label">Email:</span>
-                            <a href="mailto:revanthp0201@gmail.com" target="_blank"
-                                class="contact-val">revanthp0201@gmail.com</a>
-                        </li>
-                        <li>
-                            <span class="contact-label">LinkedIn:</span>
-                            <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank"
-                                class="contact-val">in/revanth-kumar02</a>
-                        </li>
-                        <li>
-                            <span class="contact-label">Discord:</span>
-                            <a href="https://discord.gg/3KFBKMzz" target="_blank" class="contact-val">Dm me for help!
-                            </a>
-                        </li>
-                        <li>
-                            <span class="contact-label">GitHub:</span>
-                            <a href="https://github.com/revanth-kumar-02" target="_blank"
-                                class="contact-val">github.com/revanth-kumar-02</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-    </main>
-
-
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>
