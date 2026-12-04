@@ -545,10 +545,10 @@ textarea:focus-visible {
 }
 
 .terminal-zone {
-  background: var(--term-bg);
-  color: #e5e5e5;
-  border-top: var(--edge);
-  padding: 40px var(--gutter) 28px;
+  background: transparent;
+  color: var(--ink);
+  border-top: 1.5px solid var(--ink);
+  padding: 44px var(--gutter) 32px;
   font-family: var(--type);
 }
 
@@ -558,19 +558,17 @@ textarea:focus-visible {
 }
 
 .terminal-footer {
-  border-top: 1px solid var(--term-input);
-  padding-top: 28px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 28px;
-  font-size: 0.85rem;
-  color: #777;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
 .terminal-footer h3 {
-  color: #fff;
+  color: var(--ink);
   font-size: 0.9rem;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .terminal-footer-links {
@@ -580,23 +578,23 @@ textarea:focus-visible {
 }
 
 .terminal-footer-bottom {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--term-input);
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(41, 41, 41, 0.3);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.78rem;
-  color: #555;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .terminal-footer a {
-  color: #999;
+  color: var(--muted);
 }
 
 .terminal-footer a:hover {
-  color: var(--term-blue);
+  color: var(--link);
 }
 
 .mobile-bottom-nav {
