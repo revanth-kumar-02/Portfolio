@@ -13,6 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css" media="print">
   <style>
     .resume-main {
       margin: 32px auto 64px;
@@ -205,7 +206,7 @@
               <p class="profile-role">B.E. Computer Science Student | AI-Powered Product Developer</p>
             </div>
             <div class="resume-actions">
-              <button type="button" class="btn-scrap" onclick="window.print()">Print / Save PDF ↓</button>
+              <button type="button" class="btn-scrap" onclick="printResume()">Print / Save PDF ↓</button>
             </div>
           </div>
           <p style="margin: 8px 0 0;">
@@ -354,6 +355,16 @@
       </div>
     </section>
   </main>
+  <script>
+    function printResume() {
+      const prevTitle = document.title;
+      document.title = 'Revanth_Kumar_Resume';
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 300);
+    }
+  </script>
 </body>
 
 </html>

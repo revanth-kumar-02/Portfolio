@@ -1,0 +1,70 @@
+/* Dedicated A4 Print / PDF Stylesheet for resume.html */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body.scrapbook {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .clipboard-wrap,
+  .resume-actions {
+    display: none !important;
+  }
+
+  .journal,
+  .resume-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+
+  .sheet,
+  .notebook,
+  .resume-proj-card,
+  .resume-skill-group,
+  .profile-avatar {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #292929 !important;
+  }
+
+  .notebook {
+    padding: 14px 16px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .section-bar {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .edu-entry,
+  .resume-proj-card,
+  .resume-skill-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .profile-links a,
+  .project-link {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}
