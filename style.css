@@ -404,6 +404,141 @@ textarea:focus-visible {
 }
 
 /* Journey Timeline */
+.cert-card {
+  cursor: pointer;
+}
+
+.cert-card-hint {
+  font-family: var(--pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--link);
+  margin-top: 8px;
+}
+
+/* Certificate Preview Modal */
+.cert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 20, 20, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.cert-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cert-modal {
+  background: var(--sheet);
+  border: var(--edge);
+  box-shadow: var(--shadow);
+  width: min(920px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.96);
+  transition: transform 160ms ease;
+}
+
+.cert-modal-backdrop.open .cert-modal {
+  transform: scale(1);
+}
+
+.cert-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: var(--edge);
+  background: var(--paper);
+}
+
+.cert-modal-title {
+  font: 700 1.15rem var(--pixel);
+  margin: 0;
+}
+
+.cert-modal-close {
+  width: 34px;
+  height: 34px;
+  border: var(--edge);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--pixel);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: background-color 120ms ease, transform 100ms ease;
+}
+
+.cert-modal-close:hover {
+  background: var(--pink);
+}
+
+.cert-modal-close:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cert-modal-body {
+  padding: 18px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sheet);
+  min-height: 220px;
+}
+
+.cert-modal-img {
+  max-width: 100%;
+  max-height: 66vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1.5px solid var(--ink);
+  transition: transform 160ms ease;
+  transform-origin: center center;
+}
+
+.cert-modal-img.zoomed {
+  transform: scale(1.35);
+  cursor: zoom-out;
+}
+
+.cert-modal-fallback {
+  padding: 32px 18px;
+  text-align: center;
+  border: 1.5px dashed var(--ink);
+  background: var(--paper);
+  font-family: var(--type);
+}
+
+.cert-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: var(--edge);
+  background: var(--paper);
+}
+
 .journey-groups {
   display: grid;
   gap: 32px;

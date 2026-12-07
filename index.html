@@ -266,17 +266,26 @@
         <span class="tag-pill pink">Verified</span>
       </div>
       <div class="cards-grid">
-        <div class="cert-card">
-          <h3>Claude Code in Action</h3>
-          <p>Agentic coding workflows, tool use, and AI-assisted software engineering.</p>
+        <div class="cert-card" role="button" tabindex="0" data-cert-title="Claude Code in Action" data-cert-src="certificates/claude-action.png">
+          <div>
+            <h3>Claude Code in Action</h3>
+            <p>Agentic coding workflows, tool use, and AI-assisted software engineering.</p>
+          </div>
+          <div class="cert-card-hint">View Certificate →</div>
         </div>
-        <div class="cert-card">
-          <h3>Introduction to Model Context Protocol</h3>
-          <p>Building and connecting MCP servers, tools, and structured context for AI agents.</p>
+        <div class="cert-card" role="button" tabindex="0" data-cert-title="Introduction to Model Context Protocol" data-cert-src="certificates/mcp.png">
+          <div>
+            <h3>Introduction to Model Context Protocol</h3>
+            <p>Building and connecting MCP servers, tools, and structured context for AI agents.</p>
+          </div>
+          <div class="cert-card-hint">View Certificate →</div>
         </div>
-        <div class="cert-card">
-          <h3>Front-end for Beginners</h3>
-          <p>Foundational semantic HTML, responsive CSS layouts, and interactive JavaScript.</p>
+        <div class="cert-card" role="button" tabindex="0" data-cert-title="Front-end for Beginners" data-cert-src="certificates/frontend.png">
+          <div>
+            <h3>Front-end for Beginners</h3>
+            <p>Foundational semantic HTML, responsive CSS layouts, and interactive JavaScript.</p>
+          </div>
+          <div class="cert-card-hint">View Certificate →</div>
         </div>
       </div>
     </section>
@@ -500,6 +509,26 @@
     <a href="#stack">Stack</a>
     <a href="#contact">Contact</a>
   </nav>
+
+  <!-- CERTIFICATE PREVIEW MODAL -->
+  <div id="cert-modal-backdrop" class="cert-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="cert-modal">
+      <div class="cert-modal-header">
+        <h3 id="cert-modal-title" class="cert-modal-title">Certificate</h3>
+        <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Close certificate preview">✕</button>
+      </div>
+      <div class="cert-modal-body">
+        <img id="cert-modal-img" class="cert-modal-img" src="" alt="">
+        <div id="cert-modal-fallback" class="cert-modal-fallback" style="display: none;">
+          Certificate image could not be loaded.
+        </div>
+      </div>
+      <div class="cert-modal-footer">
+        <button type="button" id="cert-zoom-btn" class="btn-scrap secondary">Zoom 1.35x</button>
+        <a id="cert-download-btn" class="btn-scrap" href="#" download>Download ↓</a>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

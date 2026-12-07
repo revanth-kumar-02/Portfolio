@@ -65,3 +65,79 @@ if (contactForm && formStatus) {
     contactForm.reset();
   });
 }
+
+// Certificate preview modal
+const certCards = document.querySelectorAll('.cert-card[data-cert-src]');
+const certBackdrop = document.getElementById('cert-modal-backdrop');
+const certTitle = document.getElementById('cert-modal-title');
+const certImg = document.getElementById('cert-modal-img');
+const certFallback = document.getElementById('cert-modal-fallback');
+const certCloseBtn = document.getElementById('cert-modal-close');
+const certZoomBtn = document.getElementById('cert-zoom-btn');
+const certDownloadBtn = document.getElementById('cert-download-btn');
+
+function openCertModal(title, src) {
+  if (!certBackdrop || !certImg || !certTitle) return;
+  certTitle.textContent = title;
+  certImg.classList.remove('zoomed');
+  if (certZoomBtn) certZoomBtn.textContent = 'Zoom 1.35x';
+  if (certFallback) certFallback.style.display = 'none';
+  certImg.style.display = 'block';
+  certImg.src = src;
+  certImg.alt = `${title} certificate`;
+  if (certDownloadBtn) {
+    certDownloadBtn.href = src;
+    certDownloadBtn.setAttribute('download', src.split('/').pop() || 'certificate.png');
+  }
+  certBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCertModal() {
+  if (!certBackdrop) return;
+  certBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (certImg && certFallback) {
+  certImg.addEventListener('error', () => {
+    certImg.style.display = 'none';
+    certFallback.style.display = 'block';
+  });
+}
+
+certCards.forEach((card) => {
+  const trigger = () => openCertModal(card.dataset.certTitle, card.dataset.certSrc);
+  card.addEventListener('click', trigger);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      trigger();
+    }
+  });
+});
+
+if (certCloseBtn) {
+  certCloseBtn.addEventListener('click', closeCertModal);
+}
+
+if (certBackdrop) {
+  certBackdrop.addEventListener('click', (e) => {
+    if (e.target === certBackdrop) {
+      closeCertModal();
+    }
+  });
+}
+
+if (certZoomBtn && certImg) {
+  certZoomBtn.addEventListener('click', () => {
+    const zoomed = certImg.classList.toggle('zoomed');
+    certZoomBtn.textContent = zoomed ? 'Reset Zoom' : 'Zoom 1.35x';
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && certBackdrop?.classList.contains('open')) {
+    closeCertModal();
+  }
+});
