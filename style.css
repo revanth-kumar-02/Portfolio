@@ -677,94 +677,103 @@ textarea:focus-visible {
   background: var(--paper);
 }
 
-.journey-groups {
-  display: grid;
-  gap: 32px;
-}
-
-.journey-subhead {
-  font: 700 1.05rem var(--pixel);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 1.5px dashed var(--ink);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.journey-list {
-  display: grid;
-  gap: 14px;
-}
-
-.journey-card {
-  background: var(--paper);
+/* Ruled Notebook-Paper Journey */
+.journey-notebook {
+  position: relative;
+  background: repeating-linear-gradient(
+    var(--sheet) 0 27px,
+    #e3dfd5 28px,
+    var(--sheet) 29px
+  );
   border: var(--edge);
-  box-shadow: var(--shadow-sm);
-  padding: 16px 18px;
-  transition: transform 120ms ease;
+  box-shadow: var(--shadow);
+  padding: clamp(28px, 4vw, 48px);
 }
 
-.journey-card:hover {
-  transform: translate(-2px, -2px);
+.journey-notebook::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 140px;
+  height: 24px;
+  background: rgba(219, 198, 146, 0.72);
+  border: 1px solid rgba(41, 41, 41, 0.25);
+  z-index: 2;
 }
 
-.journey-card-top {
+.journey-title {
+  font: 700 clamp(2rem, 4.5vw, 3rem) var(--pixel);
+  margin: 0 0 26px;
+  color: var(--ink);
+}
+
+.notebook-timeline {
+  position: relative;
+  margin-left: 10px;
+  padding-left: 26px;
+  border-left: 1.5px dashed #b5b0a4;
+  display: grid;
+  gap: 24px;
+}
+
+.notebook-entry {
+  position: relative;
+}
+
+.notebook-entry::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+}
+
+.notebook-entry-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
-.timeline-date {
-  font-family: var(--pixel);
+.notebook-date {
+  font-size: 0.85rem;
   font-weight: 700;
-  font-size: 0.82rem;
+  color: var(--link);
+}
+
+.notebook-kind {
+  font-family: var(--pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
   background: var(--pink);
-  padding: 2px 9px;
-  border: 1.5px solid var(--ink);
-  display: inline-block;
 }
 
-.journey-category {
-  font-family: var(--pixel);
-  font-size: 0.78rem;
-  font-weight: 600;
-  background: var(--sheet);
-  padding: 2px 8px;
-  border: 1.5px solid var(--ink);
-}
-
-.achievement-badge {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 10px;
+.notebook-kind.built {
   background: var(--yellow);
-  border: 1.5px solid var(--ink);
-  font-family: var(--pixel);
-  font-weight: 700;
-  font-size: 0.82rem;
 }
 
-.journey-card h4 {
-  font: 700 1.15rem var(--pixel);
-  margin: 0 0 6px;
+.notebook-entry h3 {
+  font: 700 1.05rem var(--type);
+  margin: 0 0 4px;
+  color: var(--ink);
 }
 
-.journey-card p,
-.journey-card ul {
+.notebook-entry p {
   margin: 0;
   font-size: 0.92rem;
+  color: var(--muted);
 }
 
-.journey-card ul {
-  padding-left: 18px;
-  display: grid;
-  gap: 4px;
+.journey-resume-wrap {
+  margin-top: 30px;
 }
 
 /* Scrapbook Contact & Dark Terminal Footer */
