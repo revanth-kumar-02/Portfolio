@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Revanth Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .resume-sheet {
+      margin: 36px auto 64px;
+    }
+    .resume-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: var(--edge);
+    }
+    .resume-header h1 {
+      font: 700 clamp(2rem, 5vw, 3.2rem) var(--pixel);
+      margin: 0;
+    }
+    .resume-block {
+      margin-bottom: 26px;
+    }
+    .resume-block h2 {
+      font: 700 1.1rem var(--pixel);
+      text-transform: uppercase;
+      border-bottom: 1.5px dashed var(--ink);
+      padding-bottom: 6px;
+      margin: 0 0 12px;
+    }
+    .resume-item {
+      margin-bottom: 12px;
+    }
+    .resume-item strong {
+      color: var(--ink);
+    }
+    @media print {
+      .clipboard-wrap, .resume-actions { display: none; }
+      body.scrapbook { background: #fff; }
+      .sheet { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+
+<body class="scrapbook">
+  <header class="clipboard-wrap">
+    <nav aria-label="Main navigation" class="clipboard">
+      <a href="index.html" class="brand">← Back to Portfolio</a>
+      <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:revanthp0201@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <main class="journal">
+    <section class="notebook sheet resume-sheet">
+      <div class="resume-header">
+        <div>
+          <h1>Revanth Kumar</h1>
+          <p style="margin: 4px 0 0; color: var(--link); font-weight: 700;">
+            B.E CSE Student · AI-Powered Product Developer · Tamil Nadu, India
+          </p>
+        </div>
+        <div class="resume-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-scrap" onclick="window.print()">Print / Save PDF ↓</button>
+          <a href="index.html" class="btn-scrap secondary">← Portfolio</a>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>Summary</h2>
+        <p style="margin: 0;">
+          B.E Computer Science &amp; Engineering student specialising in AI-native applications, developer tools, and full-stack web systems.
+        </p>
+      </div>
+
+      <div class="resume-block">
+        <h2>Selected Projects</h2>
+        <div class="resume-item"><strong>relearn.ai</strong> — AI-powered learning ecosystem for personalized study plans and structured workflows (TypeScript, React, LLM APIs).</div>
+        <div class="resume-item"><strong>Gradely</strong> — Room-based evaluation platform for collaborative assessments and peer reviews (JavaScript, Real-time).</div>
+        <div class="resume-item"><strong>Codelens.ai</strong> — AI-powered developer tool for code analysis and debugging assistance (TypeScript, AI Tooling).</div>
+        <div class="resume-item"><strong>ResolveHub</strong> — Issue resolution platform built at Vibe Code T26 Hackathon, 6th Place among 35 teams.</div>
+        <div class="resume-item"><strong>ContestMate</strong> — Serverless Telegram contest reminder bot deployed on Cloudflare Workers and D1 (TypeScript).</div>
+        <div class="resume-item"><strong>PostKit</strong> — AI-powered Chrome extension for creating and previewing social posts (TypeScript).</div>
+      </div>
+
+      <div class="resume-block">
+        <h2>Technical Skills</h2>
+        <p style="margin: 0 0 6px;"><strong>Languages:</strong> TypeScript, JavaScript, Python, HTML5, CSS3, Java</p>
+        <p style="margin: 0 0 6px;"><strong>Frontend:</strong> React, Tailwind CSS</p>
+        <p style="margin: 0 0 6px;"><strong>AI &amp; Development:</strong> LangGraph, MCP, LLM APIs, AI Agents</p>
+        <p style="margin: 0 0 6px;"><strong>Backend &amp; Database:</strong> Supabase, PostgreSQL, Cloudflare Workers, Cloudflare D1, REST APIs</p>
+        <p style="margin: 0;"><strong>Tools &amp; Deployment:</strong> Git, GitHub, VS Code, Antigravity, OpenCode, Linux, Postman, Netlify, Render</p>
+      </div>
+
+      <div class="resume-block">
+        <h2>Certifications</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li>Claude Code in Action</li>
+          <li>Introduction to Model Context Protocol</li>
+          <li>Front-end for Beginners</li>
+        </ul>
+      </div>
+
+      <div class="resume-block" style="margin-bottom: 0;">
+        <h2>Events &amp; Hackathons</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><strong>Feb 14, 2026:</strong> Vibe Code T26 (KSRCET) — 6th Place among 35 teams (Team Imposterz, ResolveHub)</li>
+          <li><strong>Aug 2026:</strong> Coimbatore Innovation Hackathon (CIH'26) — CivicShield</li>
+          <li><strong>Dec 20, 2025:</strong> Google DevFest Salem</li>
+          <li><strong>Oct 10, 2025:</strong> StartupTN Global</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
