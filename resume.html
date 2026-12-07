@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resume | Revanth Kumar</title>
+  <meta name="description"
+    content="Developer profile and résumé of Revanth Kumar — B.E. Computer Science Student and AI-Powered Product Developer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -12,43 +14,166 @@
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .resume-sheet {
-      margin: 36px auto 64px;
+    .resume-main {
+      margin: 32px auto 64px;
+      display: grid;
+      gap: 28px;
     }
-    .resume-header {
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      background: var(--term-bg);
+      color: var(--term-green);
+      border: var(--edge);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 2.2rem var(--pixel);
+    }
+
+    .profile-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
-      border-bottom: var(--edge);
+      align-items: flex-start;
+      gap: 12px;
     }
-    .resume-header h1 {
-      font: 700 clamp(2rem, 5vw, 3.2rem) var(--pixel);
-      margin: 0;
+
+    .profile-head h1 {
+      font: 700 clamp(2rem, 4.5vw, 3rem) / 1 var(--pixel);
+      margin: 0 0 6px;
     }
-    .resume-block {
-      margin-bottom: 26px;
+
+    .profile-role {
+      font-weight: 700;
+      color: var(--link);
+      margin: 0 0 6px;
     }
-    .resume-block h2 {
-      font: 700 1.1rem var(--pixel);
-      text-transform: uppercase;
-      border-bottom: 1.5px dashed var(--ink);
-      padding-bottom: 6px;
-      margin: 0 0 12px;
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
-    .resume-item {
-      margin-bottom: 12px;
-    }
-    .resume-item strong {
+
+    .profile-links a {
+      font-family: var(--pixel);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
       color: var(--ink);
     }
+
+    .profile-links a:hover {
+      background: var(--yellow);
+    }
+
+    .edu-timeline {
+      border-left: 2px dashed #b5b0a4;
+      margin-left: 8px;
+      padding-left: 22px;
+    }
+
+    .edu-entry {
+      position: relative;
+    }
+
+    .edu-entry::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      background: var(--ink);
+    }
+
+    .resume-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .resume-proj-card {
+      background: var(--paper);
+      border: var(--edge);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .resume-proj-card h3 {
+      font: 700 1.15rem var(--pixel);
+      margin: 0 0 6px;
+    }
+
+    .resume-proj-card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .resume-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .resume-skill-group {
+      background: var(--paper);
+      border: var(--edge);
+      padding: 14px;
+    }
+
+    .resume-skill-group h3 {
+      font: 700 0.9rem var(--pixel);
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media print {
-      .clipboard-wrap, .resume-actions { display: none; }
-      body.scrapbook { background: #fff; }
-      .sheet { box-shadow: none; border: 1px solid #000; }
+      .clipboard-wrap,
+      .resume-actions {
+        display: none !important;
+      }
+      body.scrapbook {
+        background: #fff !important;
+      }
+      .sheet,
+      .resume-proj-card,
+      .profile-avatar {
+        box-shadow: none !important;
+        border: 1px solid #292929 !important;
+      }
+      .resume-main {
+        margin: 0;
+        gap: 16px;
+      }
+      section {
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -63,64 +188,169 @@
     </nav>
   </header>
 
-  <main class="journal">
-    <section class="notebook sheet resume-sheet">
-      <div class="resume-header">
+  <main class="journal resume-main">
+    <!-- A. PROFILE -->
+    <section class="notebook sheet" aria-labelledby="resume-name">
+      <div class="section-bar">
+        <span>01 // Profile</span>
+        <span class="tag-pill olive">Tamil Nadu, India</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar" aria-hidden="true">RK</div>
         <div>
-          <h1>Revanth Kumar</h1>
-          <p style="margin: 4px 0 0; color: var(--link); font-weight: 700;">
-            B.E CSE Student · AI-Powered Product Developer · Tamil Nadu, India
+          <div class="profile-head">
+            <div>
+              <h1 id="resume-name">Revanth Kumar</h1>
+              <p class="profile-role">B.E. Computer Science Student | AI-Powered Product Developer</p>
+            </div>
+            <div class="resume-actions">
+              <button type="button" class="btn-scrap" onclick="window.print()">Print / Save PDF ↓</button>
+            </div>
+          </div>
+          <p style="margin: 8px 0 0;">
+            Building AI-native applications, developer tools, and scalable web systems—focused on practical product engineering and rapid execution.
           </p>
+          <div class="profile-links">
+            <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="mailto:revanthp0201@gmail.com">Email ↗</a>
+            <a href="index.html">Portfolio ↗</a>
+          </div>
         </div>
-        <div class="resume-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn-scrap" onclick="window.print()">Print / Save PDF ↓</button>
-          <a href="index.html" class="btn-scrap secondary">← Portfolio</a>
+      </div>
+    </section>
+
+    <!-- B. EDUCATION -->
+    <section class="notebook sheet" aria-labelledby="edu-heading">
+      <div class="section-bar">
+        <span id="edu-heading">02 // Education</span>
+        <span class="tag-pill pink">Academic</span>
+      </div>
+      <div class="edu-timeline">
+        <div class="edu-entry">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--link); margin-bottom: 4px;">
+            Expected Graduation: 2029
+          </div>
+          <h3 style="font: 700 1.15rem var(--pixel); margin: 0 0 4px;">B.E. Computer Science and Engineering</h3>
+          <p style="margin: 0; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
         </div>
       </div>
+    </section>
 
-      <div class="resume-block">
-        <h2>Summary</h2>
-        <p style="margin: 0;">
-          B.E Computer Science &amp; Engineering student specialising in AI-native applications, developer tools, and full-stack web systems.
-        </p>
+    <!-- C. SELECTED PROJECTS -->
+    <section class="notebook sheet" aria-labelledby="proj-heading">
+      <div class="section-bar">
+        <span id="proj-heading">03 // Selected Projects</span>
+        <span class="tag-pill blue">4 Featured</span>
       </div>
 
-      <div class="resume-block">
-        <h2>Selected Projects</h2>
-        <div class="resume-item"><strong>relearn.ai</strong> — AI-powered learning ecosystem for personalized study plans and structured workflows (TypeScript, React, LLM APIs).</div>
-        <div class="resume-item"><strong>Gradely</strong> — Room-based evaluation platform for collaborative assessments and peer reviews (JavaScript, Real-time).</div>
-        <div class="resume-item"><strong>Codelens.ai</strong> — AI-powered developer tool for code analysis and debugging assistance (TypeScript, AI Tooling).</div>
-        <div class="resume-item"><strong>ResolveHub</strong> — Issue resolution platform built at Vibe Code T26 Hackathon, 6th Place among 35 teams.</div>
-        <div class="resume-item"><strong>ContestMate</strong> — Serverless Telegram contest reminder bot deployed on Cloudflare Workers and D1 (TypeScript).</div>
-        <div class="resume-item"><strong>PostKit</strong> — AI-powered Chrome extension for creating and previewing social posts (TypeScript).</div>
+      <div class="resume-projects-grid">
+        <article class="resume-proj-card">
+          <div>
+            <h3>relearn.ai</h3>
+            <p>AI-powered learning ecosystem that generates personalized study plans, AI-assisted lessons, and structured learning workflows.</p>
+          </div>
+          <div>
+            <div class="tech-tags" style="margin-bottom: 10px;">
+              <span>TypeScript</span><span>React</span><span>LLM APIs</span>
+            </div>
+            <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="resume-proj-card">
+          <div>
+            <h3>ContestMate</h3>
+            <p>Serverless Telegram bot that tracks upcoming competitive programming contests and sends timely reminders.</p>
+          </div>
+          <div>
+            <div class="tech-tags" style="margin-bottom: 10px;">
+              <span>TypeScript</span><span>Cloudflare Workers</span><span>Cloudflare D1</span>
+            </div>
+            <a href="https://github.com/revanth-kumar-02/ContestMate" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="resume-proj-card">
+          <div>
+            <h3>Miee</h3>
+            <p>Modern Flutter-based music application focused on clean UI design and smooth playback.</p>
+          </div>
+          <div>
+            <div class="tech-tags" style="margin-bottom: 10px;">
+              <span>Flutter</span><span>Mobile UI</span>
+            </div>
+            <a href="https://github.com/revanth-kumar-02/Miee-music-player" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="resume-proj-card">
+          <div>
+            <h3>ResolveHub</h3>
+            <p>Issue resolution platform built at Vibe Code T26 focused on complaint management and workflow tracking.</p>
+          </div>
+          <div>
+            <div class="tech-tags">
+              <span>TypeScript</span><span>Full-Stack</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- D. TECHNICAL SKILLS -->
+    <section class="notebook sheet" aria-labelledby="skills-heading">
+      <div class="section-bar">
+        <span id="skills-heading">04 // Technical Skills</span>
+        <span class="tag-pill">Toolkit</span>
       </div>
 
-      <div class="resume-block">
-        <h2>Technical Skills</h2>
-        <p style="margin: 0 0 6px;"><strong>Languages:</strong> TypeScript, JavaScript, Python, HTML5, CSS3, Java</p>
-        <p style="margin: 0 0 6px;"><strong>Frontend:</strong> React, Tailwind CSS</p>
-        <p style="margin: 0 0 6px;"><strong>AI &amp; Development:</strong> LangGraph, MCP, LLM APIs, AI Agents</p>
-        <p style="margin: 0 0 6px;"><strong>Backend &amp; Database:</strong> Supabase, PostgreSQL, Cloudflare Workers, Cloudflare D1, REST APIs</p>
-        <p style="margin: 0;"><strong>Tools &amp; Deployment:</strong> Git, GitHub, VS Code, Antigravity, OpenCode, Linux, Postman, Netlify, Render</p>
-      </div>
+      <div class="resume-skills-grid">
+        <div class="resume-skill-group">
+          <h3>Programming Languages</h3>
+          <div class="stack-items">
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">HTML5</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">CSS3</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java</span>
+          </div>
+        </div>
 
-      <div class="resume-block">
-        <h2>Certifications</h2>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li>Claude Code in Action</li>
-          <li>Introduction to Model Context Protocol</li>
-          <li>Front-end for Beginners</li>
-        </ul>
-      </div>
+        <div class="resume-skill-group">
+          <h3>Frontend &amp; AI</h3>
+          <div class="stack-items">
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/langgraph/1C3C3C" alt="" loading="lazy">LangGraph</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/modelcontextprotocol/292929" alt="" loading="lazy">MCP</span>
+          </div>
+        </div>
 
-      <div class="resume-block" style="margin-bottom: 0;">
-        <h2>Events &amp; Hackathons</h2>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>Feb 14, 2026:</strong> Vibe Code T26 (KSRCET) — 6th Place among 35 teams (Team Imposterz, ResolveHub)</li>
-          <li><strong>Aug 2026:</strong> Coimbatore Innovation Hackathon (CIH'26) — CivicShield</li>
-          <li><strong>Dec 20, 2025:</strong> Google DevFest Salem</li>
-          <li><strong>Oct 10, 2025:</strong> StartupTN Global</li>
-        </ul>
+        <div class="resume-skill-group">
+          <h3>Backend &amp; Database</h3>
+          <div class="stack-items">
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy">Supabase</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/cloudflareworkers" alt="" loading="lazy">Cloudflare Workers</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/cloudflare" alt="" loading="lazy">Cloudflare D1</span>
+          </div>
+        </div>
+
+        <div class="resume-skill-group">
+          <h3>Tools &amp; Deployment</h3>
+          <div class="stack-items">
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">GitHub</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" loading="lazy">VS Code</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy">Linux</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</span>
+            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" alt="" loading="lazy">Netlify</span>
+            <span class="stack-item"><img src="https://cdn.simpleicons.org/render" alt="" loading="lazy">Render</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
