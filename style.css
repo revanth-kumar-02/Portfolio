@@ -186,20 +186,47 @@ textarea:focus-visible {
 }
 
 .intro h1 {
-  font: 700 clamp(2.4rem, 7vw, 4.4rem) / 0.98 var(--pixel);
-  margin: 14px 0 10px;
+  font: 700 clamp(2.8rem, 7.5vw, 4.8rem) / 0.92 var(--pixel);
+  margin: 18px 0 14px;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-.intro .role {
-  font: 700 clamp(1.05rem, 2vw, 1.35rem) var(--type);
-  color: var(--link);
-  margin: 0 0 14px;
+.intro h1 .accent-blue {
+  display: block;
+  color: var(--blue);
 }
 
-.intro p {
-  margin: 0 0 22px;
-  max-width: 54ch;
+.handle-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--pink);
+  border: 1.5px solid var(--ink);
+  font-family: var(--type);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.intro-bio {
+  border-left: 4px solid var(--olive);
+  padding-left: 14px;
+  margin: 0 0 24px;
+  text-align: justify;
+}
+
+.hl-yellow {
+  background: var(--yellow);
+  padding: 1px 4px;
+}
+
+.btn-scrap.dark {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.btn-scrap.dark:hover {
+  background: #111;
 }
 
 .hero-actions {
