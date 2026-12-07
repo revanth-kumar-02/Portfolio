@@ -141,3 +141,51 @@ document.addEventListener('keydown', (e) => {
     closeCertModal();
   }
 });
+
+// Tech Stack: expand/collapse, hover/focus description, viewport entrance
+const stackCards = document.querySelectorAll('.stack-cat-card');
+
+stackCards.forEach((card) => {
+  const header = card.querySelector('.stack-cat-header');
+  const toggle = card.querySelector('.stack-cat-toggle');
+  const descBox = card.querySelector('.stack-desc-box');
+  const defaultDesc = 'Hover or focus a technology to see its role.';
+
+  if (header && toggle) {
+    header.addEventListener('click', () => {
+      const collapsed = card.classList.toggle('collapsed');
+      header.setAttribute('aria-expanded', String(!collapsed));
+      toggle.textContent = collapsed ? '+' : '−';
+    });
+  }
+
+  card.querySelectorAll('.stack-item').forEach((item) => {
+    const showDesc = () => {
+      if (descBox) descBox.textContent = item.dataset.desc || defaultDesc;
+    };
+    const resetDesc = () => {
+      if (descBox) descBox.textContent = defaultDesc;
+    };
+    item.addEventListener('mouseenter', showDesc);
+    item.addEventListener('focus', showDesc);
+    item.addEventListener('mouseleave', resetDesc);
+    item.addEventListener('blur', resetDesc);
+  });
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  stackCards.forEach((card) => observer.observe(card));
+} else {
+  stackCards.forEach((card) => card.classList.add('in-view'));
+}

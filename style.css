@@ -404,6 +404,122 @@ textarea:focus-visible {
 }
 
 /* Journey Timeline */
+/* Tech Stack Toolkit */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.stack-cat-card {
+  background: var(--paper);
+  border: var(--edge);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 260ms ease, transform 260ms ease, box-shadow 120ms ease;
+}
+
+.stack-cat-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stack-cat-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.stack-cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0 0 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+
+.stack-cat-label {
+  font: 700 0.95rem var(--pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stack-cat-toggle {
+  font-family: var(--pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  padding: 1px 8px;
+}
+
+.stack-cat-body {
+  display: grid;
+  gap: 10px;
+}
+
+.stack-cat-card.collapsed .stack-cat-body {
+  display: none;
+}
+
+.stack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  font-family: var(--type);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: default;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.stack-item:hover,
+.stack-item:focus-visible {
+  background: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.stack-item img,
+.stack-item svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 120ms ease;
+}
+
+.stack-item:hover img,
+.stack-item:hover svg {
+  transform: scale(1.12);
+}
+
+.stack-desc-box {
+  min-height: 2.4em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px dashed rgba(41, 41, 41, 0.35);
+  padding-top: 8px;
+}
+
 .cert-card {
   cursor: pointer;
 }
