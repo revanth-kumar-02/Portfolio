@@ -4,365 +4,328 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume | Revanth Kumar</title>
+  <title>Revanth_Kumar_Resume</title>
   <meta name="description"
-    content="Developer profile and résumé of Revanth Kumar — B.E. Computer Science Student and AI-Powered Product Developer.">
+    content="Developer résumé of Revanth Kumar — B.E. Computer Science Student and AI-Powered Product Developer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="print.css" media="print">
   <style>
-    .resume-main {
-      margin: 32px auto 64px;
-      display: grid;
-      gap: 28px;
+    :root {
+      --ivory: #f6f2ea;
+      --surface: #ffffff;
+      --charcoal: #222222;
+      --muted: #525252;
+      --navy: #162d4c;
+      --electric: #2563eb;
+      --border: 1.5px solid #222222;
+      --shadow: 4px 4px 0 #222222;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --mono: "Courier Prime", "Courier New", monospace;
     }
 
-    .profile-card {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 24px;
-      align-items: center;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    .profile-avatar {
-      width: 96px;
-      height: 96px;
-      background: var(--term-bg);
-      color: var(--term-green);
-      border: var(--edge);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font: 700 2.2rem var(--pixel);
-    }
-
-    .profile-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .profile-head h1 {
-      font: 700 clamp(2rem, 4.5vw, 3rem) / 1 var(--pixel);
-      margin: 0 0 6px;
-    }
-
-    .profile-role {
-      font-weight: 700;
-      color: var(--link);
-      margin: 0 0 6px;
-    }
-
-    .profile-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .profile-links a {
-      font-family: var(--pixel);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .profile-links a:hover {
-      background: var(--yellow);
-    }
-
-    .edu-timeline {
-      border-left: 2px dashed #b5b0a4;
-      margin-left: 8px;
-      padding-left: 22px;
-    }
-
-    .edu-entry {
-      position: relative;
-    }
-
-    .edu-entry::before {
-      content: "";
-      position: absolute;
-      left: -27px;
-      top: 6px;
-      width: 8px;
-      height: 8px;
-      background: var(--ink);
-    }
-
-    .resume-projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .resume-proj-card {
-      background: var(--paper);
-      border: var(--edge);
-      box-shadow: var(--shadow-sm);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .resume-proj-card h3 {
-      font: 700 1.15rem var(--pixel);
-      margin: 0 0 6px;
-    }
-
-    .resume-proj-card p {
+    body {
       margin: 0;
+      background: var(--ivory);
+      color: var(--charcoal);
+      font: 15px/1.55 var(--mono);
+    }
+
+    a { color: var(--electric); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-bar {
+      max-width: 980px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 700;
       font-size: 0.9rem;
     }
 
-    .resume-skills-grid {
+    .btn-pdf {
+      background: var(--navy);
+      color: #ffffff;
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--charcoal);
+      padding: 8px 16px;
+      font: 700 0.85rem var(--mono);
+      cursor: pointer;
+    }
+
+    .btn-pdf:hover { background: var(--electric); }
+
+    .doc {
+      max-width: 980px;
+      margin: 20px auto 56px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
 
-    .resume-skill-group {
-      background: var(--paper);
-      border: var(--edge);
-      padding: 14px;
+    .panel {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 26px 30px;
     }
 
-    .resume-skill-group h3 {
-      font: 700 0.9rem var(--pixel);
+    /* 1. Profile & Contact */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .profile-name {
+      font: 700 clamp(2rem, 4vw, 2.8rem)/1.05 var(--display);
+      color: var(--navy);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-headline {
+      font: 700 1rem var(--mono);
+      color: var(--electric);
+      margin: 0 0 6px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      border-left: 2px solid var(--navy);
+      padding-left: 16px;
+    }
+
+    .sec-label {
+      font: 700 0.82rem var(--display);
       text-transform: uppercase;
-      margin: 0 0 10px;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--charcoal);
       padding-bottom: 6px;
-      border-bottom: 1.5px solid var(--ink);
+      margin: 0 0 14px;
     }
 
-    @media (max-width: 640px) {
-      .profile-card {
+    /* 3. Technical Skills */
+    .skills-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+
+    .skill-row strong {
+      display: block;
+      font-family: var(--display);
+      color: var(--navy);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    /* 4. Featured Projects */
+    .flagship-card {
+      border: 2px solid var(--navy);
+      background: #f8faff;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .proj-card {
+      border: var(--border);
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proj-title {
+      font: 700 1.1rem var(--display);
+      color: var(--navy);
+      margin: 0 0 4px;
+    }
+
+    .proj-meta {
+      font-size: 0.8rem;
+      color: var(--electric);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .profile-grid, .skills-cols, .proj-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    @media print {
-      .clipboard-wrap,
-      .resume-actions {
-        display: none !important;
-      }
-      body.scrapbook {
-        background: #fff !important;
-      }
-      .sheet,
-      .resume-proj-card,
-      .profile-avatar {
-        box-shadow: none !important;
-        border: 1px solid #292929 !important;
-      }
-      .resume-main {
-        margin: 0;
-        gap: 16px;
-      }
-      section {
-        break-inside: avoid;
+      .contact-list {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1.5px solid var(--navy);
+        padding-top: 12px;
       }
     }
   </style>
 </head>
 
-<body class="scrapbook">
-  <header class="clipboard-wrap">
-    <nav aria-label="Main navigation" class="clipboard">
-      <a href="index.html" class="brand">← Back to Portfolio</a>
+<body>
+  <header class="top-bar clipboard-wrap">
+    <nav class="nav-links" aria-label="Resume navigation">
+      <a href="index.html">← Portfolio</a>
       <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:revanthp0201@gmail.com">Email</a>
     </nav>
+    <div class="resume-actions">
+      <button type="button" class="btn-pdf" onclick="printResume()">Print / Save PDF ↓</button>
+    </div>
   </header>
 
-  <main class="journal resume-main">
-    <!-- A. PROFILE -->
-    <section class="notebook sheet" aria-labelledby="resume-name">
-      <div class="section-bar">
-        <span>01 // Profile</span>
-        <span class="tag-pill olive">Tamil Nadu, India</span>
-      </div>
-
-      <div class="profile-card">
-        <div class="profile-avatar" aria-hidden="true">RK</div>
+  <main class="doc">
+    <!-- 1. PROFILE & CONTACT -->
+    <section class="panel">
+      <div class="profile-grid">
         <div>
-          <div class="profile-head">
-            <div>
-              <h1 id="resume-name">Revanth Kumar</h1>
-              <p class="profile-role">B.E. Computer Science Student | AI-Powered Product Developer</p>
-            </div>
-            <div class="resume-actions">
-              <button type="button" class="btn-scrap" onclick="printResume()">Print / Save PDF ↓</button>
-            </div>
-          </div>
-          <p style="margin: 8px 0 0;">
-            Building AI-native applications, developer tools, and scalable web systems—focused on practical product engineering and rapid execution.
-          </p>
-          <div class="profile-links">
-            <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="mailto:revanthp0201@gmail.com">Email ↗</a>
-            <a href="index.html">Portfolio ↗</a>
-          </div>
+          <h1 class="profile-name">Revanth Kumar</h1>
+          <p class="profile-headline">B.E. Computer Science Student | AI-Powered Product Developer</p>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Tamil Nadu, India</p>
+        </div>
+        <div class="contact-list">
+          <div><strong>Email:</strong> <a href="mailto:revanthp0201@gmail.com">revanthp0201@gmail.com</a></div>
+          <div><strong>GitHub:</strong> <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">github.com/revanth-kumar-02</a></div>
+          <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">linkedin.com/in/revanth-kumar02</a></div>
         </div>
       </div>
     </section>
 
-    <!-- B. EDUCATION -->
-    <section class="notebook sheet" aria-labelledby="edu-heading">
-      <div class="section-bar">
-        <span id="edu-heading">02 // Education</span>
-        <span class="tag-pill pink">Academic</span>
-      </div>
-      <div class="edu-timeline">
-        <div class="edu-entry">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--link); margin-bottom: 4px;">
-            Expected Graduation: 2029
-          </div>
-          <h3 style="font: 700 1.15rem var(--pixel); margin: 0 0 4px;">B.E. Computer Science and Engineering</h3>
-          <p style="margin: 0; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
+    <!-- 2. PROFESSIONAL SUMMARY -->
+    <section class="panel">
+      <h2 class="sec-label">01 // Professional Summary</h2>
+      <p style="margin: 0;">
+        B.E. Computer Science and Engineering student building AI-native applications, serverless developer tools, and full-stack web systems. Experienced with TypeScript, React, Python, Cloudflare Workers/D1, and end-to-end product execution from prototype to deployment.
+      </p>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS -->
+    <section class="panel">
+      <h2 class="sec-label">02 // Technical Skills</h2>
+      <div class="skills-cols">
+        <div class="skill-row">
+          <strong>Programming Languages</strong>
+          TypeScript, JavaScript, Python, HTML5, CSS3, Java
+        </div>
+        <div class="skill-row">
+          <strong>Frontend &amp; AI</strong>
+          React, Tailwind CSS, LangGraph, MCP, LLM APIs, AI Agents
+        </div>
+        <div class="skill-row">
+          <strong>Backend &amp; Database</strong>
+          Supabase, PostgreSQL, Cloudflare Workers, Cloudflare D1, REST APIs
+        </div>
+        <div class="skill-row">
+          <strong>Tools &amp; Deployment</strong>
+          Git, GitHub, VS Code, Linux, Postman, Netlify, Render
         </div>
       </div>
     </section>
 
-    <!-- C. SELECTED PROJECTS -->
-    <section class="notebook sheet" aria-labelledby="proj-heading">
-      <div class="section-bar">
-        <span id="proj-heading">03 // Selected Projects</span>
-        <span class="tag-pill blue">4 Featured</span>
-      </div>
+    <!-- 4. FEATURED PROJECTS -->
+    <section class="panel">
+      <h2 class="sec-label">03 // Featured Projects</h2>
 
-      <div class="resume-projects-grid">
-        <article class="resume-proj-card">
+      <article class="flagship-card">
+        <div class="proj-meta">FLAGSHIP PROJECT · TypeScript · React · Netlify · Playwright</div>
+        <h3 class="proj-title">ReLearn.ai</h3>
+        <p style="margin: 0 0 8px;">
+          AI-powered learning platform that generates personalized study plans, structured lessons, and learning insights with automated workflows and end-to-end Playwright test coverage.
+        </p>
+        <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer">github.com/revanth-kumar-02/relearn.ai →</a>
+      </article>
+
+      <div class="proj-grid">
+        <article class="proj-card">
           <div>
-            <h3>relearn.ai</h3>
-            <p>AI-powered learning ecosystem that generates personalized study plans, AI-assisted lessons, and structured learning workflows.</p>
+            <div class="proj-meta">TypeScript · Cloudflare Workers · D1</div>
+            <h3 class="proj-title">ContestMate</h3>
+            <p style="margin: 0; font-size: 0.9rem;">
+              Deployed serverless Telegram bot tracking CodeChef and LeetCode contests with automated reminders and rating updates.
+            </p>
           </div>
-          <div>
-            <div class="tech-tags" style="margin-bottom: 10px;">
-              <span>TypeScript</span><span>React</span><span>LLM APIs</span>
-            </div>
-            <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
-          </div>
+          <a href="https://github.com/revanth-kumar-02/ContestMate" target="_blank" rel="noopener noreferrer">GitHub →</a>
         </article>
 
-        <article class="resume-proj-card">
+        <article class="proj-card">
           <div>
-            <h3>ContestMate</h3>
-            <p>Serverless Telegram bot that tracks upcoming competitive programming contests and sends timely reminders.</p>
+            <div class="proj-meta">Dart · Flutter · Android</div>
+            <h3 class="proj-title">Miee</h3>
+            <p style="margin: 0; font-size: 0.9rem;">
+              Cross-platform Flutter music player supporting local audio management and YouTube music discovery, tested on Android 16.
+            </p>
           </div>
-          <div>
-            <div class="tech-tags" style="margin-bottom: 10px;">
-              <span>TypeScript</span><span>Cloudflare Workers</span><span>Cloudflare D1</span>
-            </div>
-            <a href="https://github.com/revanth-kumar-02/ContestMate" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
-          </div>
+          <a href="https://github.com/revanth-kumar-02/Miee-music-player" target="_blank" rel="noopener noreferrer">GitHub →</a>
         </article>
 
-        <article class="resume-proj-card">
+        <article class="proj-card">
           <div>
-            <h3>Miee</h3>
-            <p>Modern Flutter-based music application focused on clean UI design and smooth playback.</p>
+            <div class="proj-meta">JavaScript · Real-time · Dashboards</div>
+            <h3 class="proj-title">Gradely</h3>
+            <p style="margin: 0; font-size: 0.9rem;">
+              Room-based collaborative evaluation platform supporting peer reviews and multi-role assessment workflows.
+            </p>
           </div>
-          <div>
-            <div class="tech-tags" style="margin-bottom: 10px;">
-              <span>Flutter</span><span>Mobile UI</span>
-            </div>
-            <a href="https://github.com/revanth-kumar-02/Miee-music-player" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
-          </div>
+          <a href="https://github.com/revanth-kumar-02/Gradely" target="_blank" rel="noopener noreferrer">GitHub →</a>
         </article>
 
-        <article class="resume-proj-card">
+        <article class="proj-card">
           <div>
-            <h3>ResolveHub</h3>
-            <p>Issue resolution platform built at Vibe Code T26 focused on complaint management and workflow tracking.</p>
+            <div class="proj-meta">Python · CLI</div>
+            <h3 class="proj-title">GitHub Companion</h3>
+            <p style="margin: 0; font-size: 0.9rem;">
+              Packaged Python command-line tool providing fast Git and GitHub repository insights directly in the terminal.
+            </p>
           </div>
-          <div>
-            <div class="tech-tags">
-              <span>TypeScript</span><span>Full-Stack</span>
-            </div>
-          </div>
+          <a href="https://github.com/revanth-kumar-02/Github-Companion" target="_blank" rel="noopener noreferrer">GitHub →</a>
         </article>
       </div>
     </section>
 
-    <!-- D. TECHNICAL SKILLS -->
-    <section class="notebook sheet" aria-labelledby="skills-heading">
-      <div class="section-bar">
-        <span id="skills-heading">04 // Technical Skills</span>
-        <span class="tag-pill">Toolkit</span>
-      </div>
-
-      <div class="resume-skills-grid">
-        <div class="resume-skill-group">
-          <h3>Programming Languages</h3>
-          <div class="stack-items">
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">HTML5</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">CSS3</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java</span>
-          </div>
-        </div>
-
-        <div class="resume-skill-group">
-          <h3>Frontend &amp; AI</h3>
-          <div class="stack-items">
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/langgraph/1C3C3C" alt="" loading="lazy">LangGraph</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/modelcontextprotocol/292929" alt="" loading="lazy">MCP</span>
-          </div>
-        </div>
-
-        <div class="resume-skill-group">
-          <h3>Backend &amp; Database</h3>
-          <div class="stack-items">
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy">Supabase</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/cloudflareworkers" alt="" loading="lazy">Cloudflare Workers</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/cloudflare" alt="" loading="lazy">Cloudflare D1</span>
-          </div>
-        </div>
-
-        <div class="resume-skill-group">
-          <h3>Tools &amp; Deployment</h3>
-          <div class="stack-items">
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">GitHub</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" loading="lazy">VS Code</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy">Linux</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</span>
-            <span class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" alt="" loading="lazy">Netlify</span>
-            <span class="stack-item"><img src="https://cdn.simpleicons.org/render" alt="" loading="lazy">Render</span>
-          </div>
-        </div>
-      </div>
+    <!-- 5. EDUCATION -->
+    <section class="panel edu-entry">
+      <h2 class="sec-label">04 // Education</h2>
+      <div style="font-weight: 700; color: var(--electric); font-size: 0.85rem;">Expected Graduation: 2029</div>
+      <h3 style="font: 700 1.05rem var(--display); color: var(--navy); margin: 4px 0;">B.E. Computer Science and Engineering</h3>
+      <p style="margin: 0; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
     </section>
   </main>
+
   <script>
     function printResume() {
       const prevTitle = document.title;
       document.title = 'Revanth_Kumar_Resume';
       window.print();
-      setTimeout(() => {
-        document.title = prevTitle;
-      }, 300);
+      setTimeout(() => { document.title = prevTitle; }, 300);
     }
   </script>
 </body>
