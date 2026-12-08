@@ -173,28 +173,31 @@ textarea:focus-visible {
 
 /* Hero Section */
 .journal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  min-height: min(720px, 100svh - 100px);
   padding: 40px 0 20px;
 }
 
 .intro {
-  padding: clamp(20px, 3.5vw, 44px);
+  padding: clamp(22px, 3.5vw, 44px);
 }
 
 .hero-top-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
+  display: block;
   margin-bottom: 18px;
 }
 
 .hero-polaroid {
+  display: none;
   position: relative;
   background: var(--sheet);
   border: var(--edge);
   box-shadow: var(--shadow-sm);
   padding: 7px 7px 14px;
-  width: clamp(86px, 22vw, 132px);
+  width: 96px;
   transform: rotate(2.5deg);
 }
 
@@ -1080,8 +1083,19 @@ textarea:focus-visible {
     padding-top: 24px;
   }
 
+  .hero-top-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-polaroid {
+    display: block;
+  }
+
   .polaroid {
-    transform: rotate(0deg);
+    display: none;
   }
 
   .terminal-footer {
