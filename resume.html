@@ -4,321 +4,455 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revanth_Kumar_Resume</title>
+  <title>Resume | Revanth Kumar</title>
   <meta name="description"
     content="Developer résumé of Revanth Kumar — B.E. Computer Science Student and AI-Powered Product Developer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="print.css" media="print">
   <style>
-    :root {
-      --ivory: #f6f2ea;
-      --surface: #ffffff;
-      --charcoal: #222222;
-      --muted: #525252;
-      --navy: #162d4c;
-      --electric: #2563eb;
-      --border: 1.5px solid #222222;
-      --shadow: 4px 4px 0 #222222;
-      --display: "Space Grotesk", system-ui, sans-serif;
-      --mono: "Courier Prime", "Courier New", monospace;
+    .clipboard-tab {
+      position: relative;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    .clipboard-tab::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 12px;
+      background: #d1d5db;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+    }
 
-    body {
+    .clipboard a.active-link {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+
+    .resume-wrap {
+      width: min(1040px, calc(100% - 2 * var(--gutter)));
+      margin: 28px auto 64px;
+      display: grid;
+      gap: 32px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sec-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--sheet);
+      border: var(--edge);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-head h2 {
+      font: 700 1.4rem var(--pixel);
       margin: 0;
-      background: var(--ivory);
-      color: var(--charcoal);
-      font: 15px/1.55 var(--mono);
     }
 
-    a { color: var(--electric); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .top-bar {
-      max-width: 980px;
-      margin: 20px auto 0;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .btn-pdf {
-      background: var(--navy);
-      color: #ffffff;
-      border: var(--border);
-      box-shadow: 3px 3px 0 var(--charcoal);
-      padding: 8px 16px;
-      font: 700 0.85rem var(--mono);
-      cursor: pointer;
-    }
-
-    .btn-pdf:hover { background: var(--electric); }
-
-    .doc {
-      max-width: 980px;
-      margin: 20px auto 56px;
-      padding: 0 20px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: var(--border);
+    .bash-panel {
+      background: var(--sheet);
+      border: var(--edge);
       box-shadow: var(--shadow);
-      padding: 26px 30px;
     }
 
-    /* 1. Profile & Contact */
-    .profile-grid {
+    .bash-bar {
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1.5px solid var(--ink);
+      font: 700 0.78rem var(--type);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bash-body {
+      padding: clamp(18px, 3vw, 30px);
+    }
+
+    .profile-layout {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
       align-items: center;
+    }
+
+    .profile-photo-box {
+      width: 140px;
+      height: 140px;
+      background: var(--paper);
+      border: var(--edge);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 2.6rem var(--pixel);
+      color: var(--ink);
     }
 
     .profile-name {
-      font: 700 clamp(2rem, 4vw, 2.8rem)/1.05 var(--display);
-      color: var(--navy);
-      margin: 0 0 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .profile-headline {
-      font: 700 1rem var(--mono);
-      color: var(--electric);
+      font: 700 clamp(1.9rem, 4vw, 2.7rem) / 1 var(--pixel);
       margin: 0 0 6px;
     }
 
-    .contact-list {
-      display: grid;
-      gap: 6px;
+    .profile-sub {
+      font-weight: 700;
+      color: var(--link);
+      margin: 0 0 8px;
+    }
+
+    .profile-meta {
       font-size: 0.88rem;
-      border-left: 2px solid var(--navy);
-      padding-left: 16px;
+      color: var(--muted);
+      margin: 0 0 12px;
     }
 
-    .sec-label {
-      font: 700 0.82rem var(--display);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      border-bottom: 1.5px solid var(--charcoal);
-      padding-bottom: 6px;
-      margin: 0 0 14px;
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    /* 3. Technical Skills */
-    .skills-cols {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 24px;
+    .social-pills a {
+      padding: 4px 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background-color 120ms ease;
     }
 
-    .skill-row strong {
-      display: block;
-      font-family: var(--display);
-      color: var(--navy);
-      font-size: 0.9rem;
-      margin-bottom: 4px;
+    .social-pills a:hover {
+      background: var(--yellow);
     }
 
-    /* 4. Featured Projects */
-    .flagship-card {
-      border: 2px solid var(--navy);
-      background: #f8faff;
+    .edu-line {
+      border-left: 1.5px solid var(--ink);
+      margin-left: 8px;
+      padding-left: 22px;
+    }
+
+    .edu-item {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .edu-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      background: var(--sheet);
+      border: 1.5px solid var(--ink);
+    }
+
+    .flagship-box {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .proj-grid {
+    .proj-cards-2col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
-    .proj-card {
-      border: var(--border);
+    .proj-item-card {
+      border: var(--edge);
+      background: var(--sheet);
       padding: 16px;
-      background: var(--surface);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      transition: transform 120ms ease;
     }
 
-    .proj-title {
-      font: 700 1.1rem var(--display);
-      color: var(--navy);
-      margin: 0 0 4px;
+    .proj-item-card:hover {
+      transform: translate(-2px, -2px);
     }
 
-    .proj-meta {
-      font-size: 0.8rem;
-      color: var(--electric);
+    .proj-item-card h3,
+    .flagship-box h3 {
+      font: 700 1.15rem var(--pixel);
+      margin: 0 0 6px;
+    }
+
+    .skills-cell-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-cell {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 6px;
+    }
+
+    .skill-cell img {
+      width: 22px;
+      height: 22px;
     }
 
     @media (max-width: 720px) {
-      .profile-grid, .skills-cols, .proj-grid {
+      .profile-layout,
+      .proj-cards-2col {
         grid-template-columns: 1fr;
-      }
-      .contact-list {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1.5px solid var(--navy);
-        padding-top: 12px;
       }
     }
   </style>
 </head>
 
-<body>
-  <header class="top-bar clipboard-wrap">
-    <nav class="nav-links" aria-label="Resume navigation">
-      <a href="index.html">← Portfolio</a>
-      <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:revanthp0201@gmail.com">Email</a>
+<body class="scrapbook">
+  <header class="clipboard-wrap">
+    <nav aria-label="Resume navigation" class="clipboard clipboard-tab">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#journey">Journey</a>
+      <a href="resume.html" class="active-link">Resume</a>
+      <a href="index.html#contact">Contact</a>
+      <button type="button" class="btn-scrap resume-actions" style="padding: 4px 10px; font-size: 0.78rem;" onclick="printResume()">Print / Save PDF ↓</button>
     </nav>
-    <div class="resume-actions">
-      <button type="button" class="btn-pdf" onclick="printResume()">Print / Save PDF ↓</button>
-    </div>
   </header>
 
-  <main class="doc">
-    <!-- 1. PROFILE & CONTACT -->
-    <section class="panel">
-      <div class="profile-grid">
-        <div>
-          <h1 class="profile-name">Revanth Kumar</h1>
-          <p class="profile-headline">B.E. Computer Science Student | AI-Powered Product Developer</p>
-          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Tamil Nadu, India</p>
-        </div>
-        <div class="contact-list">
-          <div><strong>Email:</strong> <a href="mailto:revanthp0201@gmail.com">revanthp0201@gmail.com</a></div>
-          <div><strong>GitHub:</strong> <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">github.com/revanth-kumar-02</a></div>
-          <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">linkedin.com/in/revanth-kumar02</a></div>
+  <main class="resume-wrap">
+    <!-- PROFILE -->
+    <section aria-labelledby="profile-heading">
+      <div class="sec-head">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <h2 id="profile-heading">~/Profile</h2>
+      </div>
+      <div class="bash-panel">
+        <div class="bash-bar">BASH: CAT PROFILE.TXT</div>
+        <div class="bash-body profile-layout">
+          <div class="profile-photo-box" aria-hidden="true">RK</div>
+          <div>
+            <h1 class="profile-name">Revanth Kumar</h1>
+            <p class="profile-sub">B.E. Computer Science Student · AI-Powered Product Developer</p>
+            <p class="profile-meta">Tamil Nadu, India · Sri Shanmugha College of Engineering and Technology</p>
+            <p style="margin: 0;">
+              B.E. Computer Science and Engineering student building AI-native applications, serverless developer tools, and full-stack web systems.
+            </p>
+            <div class="social-pills">
+              <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://imrevanth.netlify.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+              <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="mailto:revanthp0201@gmail.com">Email ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. PROFESSIONAL SUMMARY -->
-    <section class="panel">
-      <h2 class="sec-label">01 // Professional Summary</h2>
-      <p style="margin: 0;">
-        B.E. Computer Science and Engineering student building AI-native applications, serverless developer tools, and full-stack web systems. Experienced with TypeScript, React, Python, Cloudflare Workers/D1, and end-to-end product execution from prototype to deployment.
-      </p>
-    </section>
-
-    <!-- 3. TECHNICAL SKILLS -->
-    <section class="panel">
-      <h2 class="sec-label">02 // Technical Skills</h2>
-      <div class="skills-cols">
-        <div class="skill-row">
-          <strong>Programming Languages</strong>
-          TypeScript, JavaScript, Python, HTML5, CSS3, Java
-        </div>
-        <div class="skill-row">
-          <strong>Frontend &amp; AI</strong>
-          React, Tailwind CSS, LangGraph, MCP, LLM APIs, AI Agents
-        </div>
-        <div class="skill-row">
-          <strong>Backend &amp; Database</strong>
-          Supabase, PostgreSQL, Cloudflare Workers, Cloudflare D1, REST APIs
-        </div>
-        <div class="skill-row">
-          <strong>Tools &amp; Deployment</strong>
-          Git, GitHub, VS Code, Linux, Postman, Netlify, Render
+    <!-- EDUCATION -->
+    <section aria-labelledby="edu-heading" class="edu-entry">
+      <div class="sec-head">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </span>
+        <h2 id="edu-heading">~/Education</h2>
+      </div>
+      <div class="bash-panel">
+        <div class="bash-bar">BASH: CAT EDUCATION.LOG</div>
+        <div class="bash-body">
+          <div class="edu-line">
+            <div class="edu-item">
+              <div>
+                <h3 style="font: 700 1.05rem var(--type); margin: 0 0 4px;">B.E. Computer Science and Engineering</h3>
+                <p style="margin: 0 0 6px; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
+                <span class="tag-pill" style="font-size: 0.72rem;">ONGOING</span>
+              </div>
+              <div style="font-size: 0.88rem; font-weight: 700; color: var(--link);">
+                Expected graduation: 2029
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. FEATURED PROJECTS -->
-    <section class="panel">
-      <h2 class="sec-label">03 // Featured Projects</h2>
-
-      <article class="flagship-card">
-        <div class="proj-meta">FLAGSHIP PROJECT · TypeScript · React · Netlify · Playwright</div>
-        <h3 class="proj-title">ReLearn.ai</h3>
-        <p style="margin: 0 0 8px;">
-          AI-powered learning platform that generates personalized study plans, structured lessons, and learning insights with automated workflows and end-to-end Playwright test coverage.
-        </p>
-        <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer">github.com/revanth-kumar-02/relearn.ai →</a>
-      </article>
-
-      <div class="proj-grid">
-        <article class="proj-card">
-          <div>
-            <div class="proj-meta">TypeScript · Cloudflare Workers · D1</div>
-            <h3 class="proj-title">ContestMate</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Deployed serverless Telegram bot tracking CodeChef and LeetCode contests with automated reminders and rating updates.
+    <!-- FEATURED PROJECTS -->
+    <section aria-labelledby="proj-heading">
+      <div class="sec-head">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+        </span>
+        <h2 id="proj-heading">~/Projects</h2>
+      </div>
+      <div class="bash-panel">
+        <div class="bash-bar">BASH: LS -LA ./PROJECTS</div>
+        <div class="bash-body">
+          <article class="flagship-box">
+            <div style="margin-bottom: 6px;"><span class="tag-pill">FLAGSHIP</span></div>
+            <h3>ReLearn.ai</h3>
+            <p style="margin: 0 0 10px;">
+              AI-powered learning platform focused on personalized study plans, structured learning workflows and learning experiences.
             </p>
-          </div>
-          <a href="https://github.com/revanth-kumar-02/ContestMate" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </article>
+            <div class="tech-tags" style="margin-bottom: 10px;">
+              <span>TypeScript</span><span>React</span><span>Netlify</span><span>Playwright</span>
+            </div>
+            <a href="https://github.com/revanth-kumar-02/relearn.ai" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+          </article>
 
-        <article class="proj-card">
-          <div>
-            <div class="proj-meta">Dart · Flutter · Android</div>
-            <h3 class="proj-title">Miee</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Cross-platform Flutter music player supporting local audio management and YouTube music discovery, tested on Android 16.
-            </p>
-          </div>
-          <a href="https://github.com/revanth-kumar-02/Miee-music-player" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </article>
+          <div class="proj-cards-2col">
+            <article class="proj-item-card">
+              <div>
+                <h3>ContestMate</h3>
+                <p style="margin: 0 0 10px; font-size: 0.9rem;">
+                  Serverless Telegram bot for competitive programming contest reminders, built using Cloudflare Workers and D1.
+                </p>
+                <div class="tech-tags">
+                  <span>TypeScript</span><span>Cloudflare Workers</span><span>Cloudflare D1</span>
+                </div>
+              </div>
+              <a href="https://github.com/revanth-kumar-02/ContestMate" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+            </article>
 
-        <article class="proj-card">
-          <div>
-            <div class="proj-meta">JavaScript · Real-time · Dashboards</div>
-            <h3 class="proj-title">Gradely</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Room-based collaborative evaluation platform supporting peer reviews and multi-role assessment workflows.
-            </p>
-          </div>
-          <a href="https://github.com/revanth-kumar-02/Gradely" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </article>
+            <article class="proj-item-card">
+              <div>
+                <h3>Miee</h3>
+                <p style="margin: 0 0 10px; font-size: 0.9rem;">
+                  Flutter-based music application supporting local music playback and music discovery. Tested on a real Android device.
+                </p>
+                <div class="tech-tags">
+                  <span>Flutter</span><span>Android</span>
+                </div>
+              </div>
+              <a href="https://github.com/revanth-kumar-02/Miee-music-player" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+            </article>
 
-        <article class="proj-card">
-          <div>
-            <div class="proj-meta">Python · CLI</div>
-            <h3 class="proj-title">GitHub Companion</h3>
-            <p style="margin: 0; font-size: 0.9rem;">
-              Packaged Python command-line tool providing fast Git and GitHub repository insights directly in the terminal.
-            </p>
+            <article class="proj-item-card">
+              <div>
+                <h3>Gradely</h3>
+                <p style="margin: 0 0 10px; font-size: 0.9rem;">
+                  Room-based collaborative evaluation platform supporting peer reviews and multiple user workflows.
+                </p>
+                <div class="tech-tags">
+                  <span>JavaScript</span><span>Real-time</span>
+                </div>
+              </div>
+              <a href="https://github.com/revanth-kumar-02/Gradely" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+            </article>
+
+            <article class="proj-item-card">
+              <div>
+                <h3>GitHub Companion</h3>
+                <p style="margin: 0 0 10px; font-size: 0.9rem;">
+                  Python command-line tool for Git and GitHub workflows.
+                </p>
+                <div class="tech-tags">
+                  <span>Python</span><span>CLI</span>
+                </div>
+              </div>
+              <a href="https://github.com/revanth-kumar-02/Github-Companion" target="_blank" rel="noopener noreferrer" class="project-link">GitHub →</a>
+            </article>
           </div>
-          <a href="https://github.com/revanth-kumar-02/Github-Companion" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- 5. EDUCATION -->
-    <section class="panel edu-entry">
-      <h2 class="sec-label">04 // Education</h2>
-      <div style="font-weight: 700; color: var(--electric); font-size: 0.85rem;">Expected Graduation: 2029</div>
-      <h3 style="font: 700 1.05rem var(--display); color: var(--navy); margin: 4px 0;">B.E. Computer Science and Engineering</h3>
-      <p style="margin: 0; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
+    <!-- TECHNICAL SKILLS -->
+    <section aria-labelledby="skills-heading">
+      <div class="sec-head">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </span>
+        <h2 id="skills-heading">~/Skills</h2>
+      </div>
+      <div class="bash-panel">
+        <div class="bash-bar">BASH: CAT SKILLS.JSON</div>
+        <div class="bash-body">
+          <div class="skills-cell-grid">
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</div>
+            <div class="skill-cell"><img src="https://cdn.simpleicons.org/langgraph/1C3C3C" alt="" loading="lazy">LangGraph</div>
+            <div class="skill-cell"><img src="https://cdn.simpleicons.org/modelcontextprotocol/292929" alt="" loading="lazy">MCP</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy">Supabase</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</div>
+            <div class="skill-cell"><img src="https://cdn.simpleicons.org/cloudflareworkers" alt="" loading="lazy">Cloudflare Workers</div>
+            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</div>
+            <div class="skill-cell"><img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">GitHub</div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <section class="terminal-zone">
+    <div class="terminal-inner">
+      <footer class="terminal-footer">
+        <div>
+          <div style="font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;">~/ revanth</div>
+          <p style="margin: 0; color: var(--muted);">B.E. Computer Science Student &amp; AI-Powered Product Developer.</p>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <div class="terminal-footer-links">
+            <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+            <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">→ LinkedIn</a>
+            <a href="mailto:revanthp0201@gmail.com">→ Email</a>
+          </div>
+        </div>
+        <div>
+          <h3>Sitemap</h3>
+          <div class="terminal-footer-links">
+            <a href="index.html#home">→ Home</a>
+            <a href="index.html#projects">→ Projects</a>
+            <a href="resume.html">→ Resume</a>
+          </div>
+        </div>
+      </footer>
+      <div class="terminal-footer-bottom">
+        <span>© 2026 <strong style="color: var(--ink);">Revanth Kumar</strong>.</span>
+        <span style="letter-spacing: 0.06em;">[Process completed] exit 0</span>
+      </div>
+    </div>
+  </section>
 
   <script>
     function printResume() {
