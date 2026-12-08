@@ -314,6 +314,56 @@ textarea:focus-visible {
   align-items: center;
 }
 
+/* Lined Notebook About Sheet */
+.about-notebook {
+  position: relative;
+  background: repeating-linear-gradient(
+    var(--sheet) 0 27px,
+    #e3dfd5 28px,
+    var(--sheet) 29px
+  );
+  border: var(--edge);
+  box-shadow: var(--shadow);
+  padding: clamp(24px, 3.8vw, 44px);
+}
+
+.about-notebook::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 130px;
+  height: 22px;
+  background: rgba(219, 198, 146, 0.78);
+  border: 1px solid rgba(41, 41, 41, 0.25);
+  z-index: 2;
+}
+
+.about-notebook h2 {
+  font: 700 clamp(1.9rem, 4vw, 2.6rem) var(--pixel);
+  margin: 0 0 18px;
+}
+
+.about-tools-title {
+  font: 700 1.2rem var(--pixel);
+  margin: 24px 0 12px;
+}
+
+.about-tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-tools-list span {
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
 /* Filter Bar */
 .filter-bar {
   display: flex;
