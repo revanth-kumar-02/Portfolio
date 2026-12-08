@@ -133,18 +133,28 @@
     }
 
     .social-pills a {
-      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
       border: 1.5px solid var(--ink);
       background: var(--sheet);
       color: var(--ink);
       font-size: 0.85rem;
       font-weight: 700;
-      transition: background-color 120ms ease;
+      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
     }
 
-    .social-pills a:hover {
+    .social-pills a:hover,
+    .social-pills a:focus-visible {
       background: var(--yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--ink);
     }
+
+    .social-pills a.soc-linkedin:hover { border-color: #0A66C2; }
+    .social-pills a.soc-email:hover { border-color: #EA4335; }
+    .social-pills a.soc-portfolio:hover { border-color: #2563eb; }
 
     .edu-line {
       border-left: 1.5px solid var(--ink);
@@ -224,11 +234,36 @@
       text-align: center;
       font-size: 0.82rem;
       font-weight: 700;
+      transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
     }
 
     .skill-cell img {
       width: 22px;
       height: 22px;
+      filter: grayscale(100%) opacity(0.68);
+      transition: filter 200ms ease, transform 200ms ease;
+    }
+
+    .skill-cell:hover,
+    .skill-cell:focus-visible {
+      background: var(--sheet);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .skill-cell:hover img,
+    .skill-cell:focus-visible img {
+      filter: grayscale(0%) opacity(1);
+      transform: scale(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .social-pills a,
+      .skill-cell,
+      .skill-cell img {
+        transition: none;
+        transform: none;
+      }
     }
 
     @media (max-width: 720px) {
@@ -275,10 +310,22 @@
               B.E. Computer Science and Engineering student building AI-native applications, serverless developer tools, and full-stack web systems.
             </p>
             <div class="social-pills">
-              <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://imrevanth.netlify.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-              <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="mailto:revanthp0201@gmail.com">Email ↗</a>
+              <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer" class="soc-github">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#181717" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="https://imrevanth.netlify.app" target="_blank" rel="noopener noreferrer" class="soc-portfolio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Portfolio
+              </a>
+              <a href="https://www.linkedin.com/in/revanth-kumar02/" target="_blank" rel="noopener noreferrer" class="soc-linkedin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+              <a href="mailto:revanthp0201@gmail.com" class="soc-email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Email
+              </a>
             </div>
           </div>
         </div>
@@ -404,19 +451,19 @@
         <div class="bash-bar">BASH: CAT SKILLS.JSON</div>
         <div class="bash-body">
           <div class="skills-cell-grid">
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</div>
-            <div class="skill-cell"><img src="https://cdn.simpleicons.org/langgraph/1C3C3C" alt="" loading="lazy">LangGraph</div>
-            <div class="skill-cell"><img src="https://cdn.simpleicons.org/modelcontextprotocol/292929" alt="" loading="lazy">MCP</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy">Supabase</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</div>
-            <div class="skill-cell"><img src="https://cdn.simpleicons.org/cloudflareworkers" alt="" loading="lazy">Cloudflare Workers</div>
-            <div class="skill-cell"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</div>
-            <div class="skill-cell"><img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">GitHub</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.simpleicons.org/langgraph/1C3C3C" alt="" loading="lazy">LangGraph</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.simpleicons.org/modelcontextprotocol/292929" alt="" loading="lazy">MCP</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy">Supabase</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.simpleicons.org/cloudflareworkers" alt="" loading="lazy">Cloudflare Workers</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</div>
+            <div class="skill-cell" tabindex="0"><img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">GitHub</div>
           </div>
         </div>
       </div>
