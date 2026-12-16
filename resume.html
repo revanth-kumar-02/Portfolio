@@ -13,7 +13,6 @@
     href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="print.css" media="print">
   <style>
     .clipboard-tab {
       position: relative;
@@ -285,7 +284,7 @@
       <a href="index.html#journey">Journey</a>
       <a href="resume.html" class="active-link">Resume</a>
       <a href="index.html#contact">Contact</a>
-      <button type="button" class="btn-scrap resume-actions" style="padding: 4px 10px; font-size: 0.78rem;" onclick="printResume()">Print / Save PDF ↓</button>
+      <a href="Revanth_Kumar_Resume.pdf" download="Revanth_Kumar_Resume.pdf" class="btn-scrap" style="padding: 4px 10px; font-size: 0.78rem;">Download Resume ↓</a>
     </nav>
   </header>
 
@@ -303,11 +302,11 @@
         <div class="bash-body profile-layout">
           <div class="profile-photo-box" aria-hidden="true">RK</div>
           <div>
-            <h1 class="profile-name">Revanth Kumar</h1>
+            <h1 class="profile-name">Revanth Kumar P</h1>
             <p class="profile-sub">B.E. Computer Science Student · AI-Powered Product Developer</p>
-            <p class="profile-meta">Tamil Nadu, India · Sri Shanmugha College of Engineering and Technology</p>
+            <p class="profile-meta">Tamil Nadu, India · +91 9787872051 · Sri Shanmugha College of Engineering and Technology</p>
             <p style="margin: 0;">
-              B.E. Computer Science and Engineering student building AI-native applications, serverless developer tools, and full-stack web systems.
+              Second-year B.E. Computer Science student who builds and deploys full-stack web apps, a Flutter mobile app and a serverless Telegram bot. Hands-on with React, TypeScript, Cloudflare Workers and LLM API integration, and seeking a software development internship with applied AI exposure.
             </p>
             <div class="social-pills">
               <a href="https://github.com/revanth-kumar-02" target="_blank" rel="noopener noreferrer" class="soc-github">
@@ -350,8 +349,9 @@
                 <p style="margin: 0 0 6px; color: var(--muted);">Sri Shanmugha College of Engineering and Technology</p>
                 <span class="tag-pill" style="font-size: 0.72rem;">ONGOING</span>
               </div>
-              <div style="font-size: 0.88rem; font-weight: 700; color: var(--link);">
-                Expected graduation: 2029
+              <div style="font-size: 0.88rem; font-weight: 700; color: var(--link); text-align: right;">
+                Expected graduation: 2029<br>
+                <span style="color: var(--muted);">2nd Year | CGPA: 7.3</span>
               </div>
             </div>
           </div>
@@ -494,21 +494,13 @@
           </div>
         </div>
       </footer>
-      <div class="terminal-footer-bottom">
-        <span>© 2026 <strong style="color: var(--ink);">Revanth Kumar</strong>.</span>
+        <div class="terminal-footer-bottom">
+        <span>© 2026 <strong style="color: var(--ink);">Revanth Kumar P</strong>.</span>
         <span style="letter-spacing: 0.06em;">[Process completed] exit 0</span>
       </div>
     </div>
   </section>
 
-  <script>
-    function printResume() {
-      const prevTitle = document.title;
-      document.title = 'Revanth_Kumar_Resume';
-      window.print();
-      setTimeout(() => { document.title = prevTitle; }, 300);
-    }
-  </script>
 </body>
 
 </html>
